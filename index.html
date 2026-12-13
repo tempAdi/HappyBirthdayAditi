@@ -174,7 +174,7 @@ function cake(){
   box.onpointerup=box.onpointercancel=()=>last=undefined;
   function finish(){if(blown)return;blown=true;$("#hint").textContent="Your wish is on its way…";app.querySelectorAll(".go").forEach(b=>b.remove());
     [...box.children].forEach((c,i)=>setTimeout(()=>c.className="out",i*50));
-    setTimeout(()=>shower("rise",["✦","✨","★"],40),1100);setTimeout(letter,3000)}
+    setTimeout(()=>shower("rise",["✦","✨","★"],40),1100);setTimeout(letter,2000)}
 }
 function letter(){
   screen(`<h2>A letter for you</h2><button class="env" aria-label="Open the letter">✉️</button><p>Tap to open</p>`);
