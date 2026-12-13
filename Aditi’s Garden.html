@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aditi’s Garden</title>
+<meta name="claude:search" content="A green birthday website shaped as a garden walk. The visitor plays eight small games, each revealing a photo and a message, then lights 22 candles and reads a birthday letter.">
+<link href="https://fonts.googleapis.com/css2?family=Gluten:wght@500;700&family=Nunito:wght@400;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d2a1f;--bed:#154232;--moss:#4f7d3a;--leaf:#9bd76a;--mint:#e3f6df;--glow:#ffd96a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--mint);font:17px/1.6 Nunito,system-ui,sans-serif;text-align:center}
+body{min-height:100vh;min-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;justify-content:center}
+main{width:100%;max-width:460px;margin:auto;padding:16px}
+h1,h2{font-family:Gluten,cursive;line-height:1.2;margin:8px 0;color:var(--leaf)}
+h1{font-size:3rem}h2{font-size:1.9rem}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+button:focus-visible{outline:3px solid var(--glow)}
+.go{background:var(--leaf);color:var(--bg);font-weight:700;padding:12px 28px;border-radius:40px 8px;margin:14px 4px}
+#vine{display:flex;justify-content:space-between;border-bottom:3px solid var(--moss);min-height:30px}
+#vine span{filter:grayscale(1);opacity:.25;transition:.6s}
+#vine span.on{filter:none;opacity:1;transform:translateY(-4px) rotate(-15deg)}
+.plot{position:relative;width:100%;aspect-ratio:1;background:radial-gradient(circle at 50% 100%,var(--moss),var(--bed) 70%);border-radius:48% 48% 24px 24px/30% 30% 24px 24px;overflow:hidden;margin-top:12px}
+.it{position:absolute;transform:translate(-50%,-50%);font-size:2rem;min-width:44px;min-height:44px;line-height:1}
+.mid{position:absolute;inset:0;margin:auto;width:max-content;height:max-content}
+.photo{width:86%;margin:16px auto;background:var(--mint);padding:10px 10px 4px;color:var(--bg);rotate:-2deg;animation:pop .7s both}
+.photo img,.photo .ph{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.ph{background:repeating-linear-gradient(45deg,var(--moss) 0 18px,var(--bed) 18px 36px);color:var(--mint);align-content:center;font-size:1.4rem}
+.msg{white-space:pre-line}
+.fly{width:18px;height:18px;min-width:44px;min-height:44px;background:radial-gradient(circle,var(--glow) 18%,transparent 50%);animation:drift 3s ease-in-out infinite alternate}
+.grid{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:6px;padding:28px 18px 18px;height:100%}
+.grid button{font-size:1.7rem;border-radius:10px}
+.card{background:var(--moss)}
+.card.open{background:var(--mint)}
+.candles{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;touch-action:none;margin:16px 0}
+.candles button{height:60px;padding:0;position:relative}
+.candles button::after{content:"";position:absolute;bottom:0;left:35%;width:30%;height:34px;background:repeating-linear-gradient(var(--leaf) 0 6px,var(--mint) 6px 10px)}
+.candles .lit::before{content:"";position:absolute;bottom:36px;left:calc(50% - 6px);width:12px;height:18px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:var(--glow);box-shadow:0 0 16px var(--glow)}
+.cake{background:linear-gradient(var(--mint) 18px,var(--leaf) 18px);height:80px;border-radius:12px}
+.fall{position:fixed;top:-40px;pointer-events:none;animation:fall 4s linear forwards}
+.letter{background:var(--mint);color:var(--bg);padding:20px;border-radius:8px;text-align:left}
+@keyframes pop{from{opacity:0;scale:.4}}
+@keyframes drift{to{translate:30px -35px}}
+@keyframes fall{to{translate:30px 110vh;rotate:360deg}}
+.candles .lit::before{transform-origin:50% 100%;animation:flick .35s ease-in-out infinite alternate}
+.candles .out::before{content:"";position:absolute;bottom:36px;left:calc(50% - 7px);width:14px;height:14px;border-radius:50%;background:var(--mint);filter:blur(4px);animation:smoke 1.4s forwards}
+.rise{position:fixed;bottom:-30px;pointer-events:none;color:var(--glow);text-shadow:0 0 12px var(--glow);animation:rise 2.6s ease-out both}
+.env{display:block;margin:30px auto;font-size:8rem;line-height:1.2;animation:bob 1s ease-in-out infinite alternate}
+.letter{position:relative;font:500 1.55rem/1.5 Caveat,cursive;padding:34px 24px;border:3px double var(--moss);border-radius:6px 40px;box-shadow:0 0 40px #9bd76a55;animation:unfold .9s ease-out both;transform-origin:top}
+.letter::before,.letter::after{content:"🌿";position:absolute;font-size:2rem}
+.letter::before{top:-18px;left:-8px}.letter::after{bottom:-18px;right:-8px;rotate:180deg}
+@keyframes flick{from{scale:1 .9;rotate:-6deg}to{scale:.9 1.15;rotate:6deg}}
+@keyframes smoke{to{translate:12px -60px;scale:2.5;opacity:0}}
+@keyframes rise{20%{opacity:1}to{translate:20px -105vh;rotate:180deg;opacity:0}}
+@keyframes bob{to{translate:0 -14px;rotate:4deg}}
+@keyframes unfold{from{opacity:0;transform:scaleY(.1)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fall,.rise,.candles .out::before{display:none}}
+</style>
+</head>
+<body>
+<main>
+<div id="vine" aria-label="Garden progress"></div>
+<div id="app"></div>
+</main>
+<script>
+/* ===== EDIT THIS PART ===== */
+// photo: leave "" for a placeholder, or put a file name like "photo1.jpg"
+const MEMORIES = [
+ {photo:"1.jpeg", msg:"Happy Birthdayyyyyy Aditi. Bachpan se hee tu ekdum mast hai and I hope you never lose that."},
+ {photo:"2.jpeg", msg:"Meh Bhagwan se pray karta hoo ki meri bestie ko bless kare aur bure thoughts aur bure logo se bachaye."},
+ {photo:"3.jpeg", msg:"I hope tu aise hee har samay khush rhee aur smilleeeee karte rehhhh."},
+ {photo:"4.jpeg", msg:"I wish you the best for your career. May you earn enough to buy bare anatomy, keratase and everything and anything you want"},
+ {photo:"5.jpeg", msg:"Mene tere hath ka nhi khaya kabhi par I know tu mast khaana bnati hogi toh mast khana khaa aur apne health ka khayal rakhna."},
+ {photo:"6.jpeg", msg:"Aisi hee mast mast kapde pehna kar aur mujhe apne fit checks bheja kar"},
+ {photo:"7.jpeg", msg:"Ab aur kya hee bolu, bss raat meh jyada bahar mat jana chand ko thodi jealousy hone lagti. "},
+ {photo:"8.jpeg", msg:"Happy Birthdayyyyyy Aditiiiiii.I hope our friendship keeps blooming as we grow. Also I hope we take some better pictrues yeh kya kachra dalna pad rha mujhe"}
+];
+const LETTER = "Dear Aditi,\n\nHappy 22nd birthday! I hope this year brings you all the happiness. You are the best and you deserve the best. Thank you for being my best friend.\n\nAadi";
+/* ========================== */
+
+const $=s=>document.querySelector(s), app=$("#app");
+const rand=(a,b)=>a+Math.random()*(b-a);
+const shuffle=a=>a.sort(()=>Math.random()-.5);
+function el(tag,cls,html,parent){const e=document.createElement(tag);e.className=cls;e.innerHTML=html;if(parent)parent.append(e);return e}
+function put(p,cls,html,x,y){const b=el("button",cls,html,p);b.style.left=x+"%";b.style.top=y+"%";return b}
+
+const STOPS=[
+["The seed","Press and hold the watering can until the seed grows.",(p,done)=>{
+  const s=el("div","mid","🌰",p);s.style.fontSize="4rem";
+  const can=put(p,"it go","🚿 Hold to water",50,85);can.style.width="220px";
+  let n=0,t;
+  const stop=()=>{clearInterval(t);t=0};
+  const start=()=>{if(!t)t=setInterval(()=>{n++;s.textContent=n<12?"🌰":n<25?"🌱":"🪴";s.style.fontSize=4+n/10+"rem";if(n>=38){stop();done()}},80)};
+  can.onpointerdown=start;can.onpointerup=can.onpointerleave=can.onpointercancel=stop;
+  can.onkeydown=e=>{if(e.key===" "||e.key==="Enter")start()};can.onkeyup=stop;
+  can.oncontextmenu=e=>e.preventDefault();
+}],
+["Fireflies","Catch all seven fireflies.",(p,done)=>{
+  let left=7;
+  for(let i=0;i<7;i++){const f=put(p,"it fly","",rand(12,82),rand(20,85));f.ariaLabel="Firefly";f.style.animationDelay=-rand(0,3)+"s";f.onclick=()=>{f.remove();if(!--left)done()}}
+}],
+["Leaf sweep","Something is hiding. Swipe or tap the leaves away.",(p,done)=>{
+  el("div","mid","🎁",p).style.fontSize="5rem";
+  p.style.touchAction="none";let left=49,over=false;
+  const sweep=b=>{if(!b||!b.classList.contains("it")||b.parentNode!==p)return;b.remove();if(--left<=8&&!over){over=true;done()}};
+  for(let i=0;i<49;i++){const b=put(p,"it",["🍃","🍂","🌿"][i%3],8+(i%7)*14+rand(-3,3),10+Math.floor(i/7)*13.5);b.style.fontSize="3.2rem";b.onclick=()=>sweep(b)}
+  p.onpointerdown=e=>p.releasePointerCapture(e.pointerId);
+  p.onpointermove=e=>sweep(document.elementFromPoint(e.clientX,e.clientY));
+}],
+["Lily pads","Help the frog hop across. Tap the pads from 1 to 6.",(p,done)=>{
+  const spots=[[22,82],[70,76],[38,62],[76,48],[24,38],[60,20]];
+  const frog=el("div","it","🐸",p);frog.style.cssText="left:50%;top:95%;transition:.4s;z-index:2;pointer-events:none";
+  let next=0;
+  shuffle([0,1,2,3,4,5]).forEach((num,i)=>{const [x,y]=spots[i];const b=put(p,"it","<b>"+(num+1)+"</b>",x,y);b.style.cssText+=";width:70px;height:60px;border-radius:50%;background:var(--leaf);color:var(--bg);font-size:1.3rem";
+    b.onclick=()=>{if(num!==next)return;frog.style.left=x+"%";frog.style.top=y-5+"%";if(++next===6)setTimeout(done,600)}});
+}],
+["Lucky clover","One clover has four leaves. Find it.",(p,done)=>{
+  const g=el("div","grid","",p);g.style.setProperty("--n",6);const lucky=Math.floor(rand(0,36));
+  for(let i=0;i<36;i++){const b=el("button","",i===lucky?"🍀":"☘️",g);b.onclick=()=>i===lucky?done():b.style.opacity=.2}
+}],
+["The butterfly","It’s shy. Tap it five times until it trusts you.",(p,done)=>{
+  let n=0;const b=put(p,"it","🦋",50,50);b.style.cssText+=";font-size:3rem;transition:.5s";
+  const info=el("div","","",p);
+  b.onclick=()=>{if(++n===5)return done();info.textContent=n+" of 5";b.style.left=rand(15,85)+"%";b.style.top=rand(20,85)+"%"};
+}],
+["Memory vine","Flip the cards and match all the pairs.",(p,done)=>{
+  const g=el("div","grid","",p);g.style.setProperty("--n",3);let open=[],found=0;
+  shuffle(["🌵","🌻","🍄","🐞","🐌","🌷"].flatMap(x=>[x,x])).forEach(face=>{
+    const c=el("button","card","",g);c.ariaLabel="Hidden card";
+    c.onclick=()=>{if(open.length>1||c.textContent)return;c.textContent=face;c.classList.add("open");open.push(c);
+      if(open.length<2)return;
+      if(open[0].textContent===face){open=[];if(++found===6)setTimeout(done,500)}
+      else setTimeout(()=>{open.forEach(o=>{o.textContent="";o.classList.remove("open")});open=[]},800)};
+  });
+}],
+["The bloom","Tap the bud to open it, one petal at a time.",(p,done)=>{
+  let n=0;const bud=put(p,"it","🌱",50,50);bud.style.cssText+=";font-size:4rem;z-index:2";
+  bud.onclick=()=>{if(n>=8)return;const q=el("div","","",p);q.style.cssText=`position:absolute;left:calc(50% - 28px);top:calc(50% - 110px);width:56px;height:110px;border-radius:50%;background:${n%2?"var(--leaf)":"var(--mint)"};transform-origin:50% 100%;rotate:${n*45}deg;animation:pop .5s`;
+    bud.textContent="🌼";if(++n===8)setTimeout(done,900)};
+}]];
+
+const vine=$("#vine");
+STOPS.forEach(()=>el("span","","🍃",vine));
+
+function screen(html){app.innerHTML=html;scrollTo(0,0)}
+function button(text,fn){const b=el("button","go",text,app);b.onclick=fn;return b}
+
+function home(){
+  [...vine.children].forEach(s=>s.className="");
+  screen(`<h1>Aditi’s Garden</h1><p>Happy 22nd birthday! I planted something for you. Walk through it and collect eight memories.</p><div class="plot"><div class="mid" style="font-size:7rem">🌳</div></div>`);
+  button("Enter the garden",()=>stop(0));
+}
+function stop(i){
+  const [name,hint,game]=STOPS[i];
+  screen(`<h2>${name}</h2><p aria-live="polite">${hint}</p><div class="plot"></div>`);
+  let finished=false;
+  game(app.querySelector(".plot"),()=>{
+    if(finished)return;finished=true;
+    const m=MEMORIES[i];
+    screen(`<h2>${name}</h2><figure class="photo">${m.photo?`<img src="${m.photo}" alt="Memory ${i+1}">`:`<div class="ph">Photo ${i+1}</div>`}</figure><p class="msg"></p>`);
+    app.querySelector(".msg").textContent=m.msg;
+    vine.children[i].className="on";
+    button(i<7?"Walk on":"One last surprise",()=>i<7?stop(i+1):cake());
+  });
+}
+function cake(){
+  screen(`<h2>Make a wish</h2><p id="hint" aria-live="polite">Tap to light all 22 candles.</p><div class="candles"></div><div class="cake"></div>`);
+  const box=app.querySelector(".candles");let lit=0,dist=0,last,blown=false;
+  for(let i=0;i<22;i++){const c=el("button","","",box);c.ariaLabel="Candle "+(i+1);c.onclick=()=>{
+    if(blown||c.className)return;c.className="lit";
+    if(++lit===22){$("#hint").textContent="Close your eyes, wish, then swipe across the flames to blow them out.";button("Blow them out",finish)}}}
+  box.onpointermove=e=>{if(lit<22||blown)return;if(last!==undefined)dist+=Math.abs(e.clientX-last);last=e.clientX;if(dist>250)finish()};
+  box.onpointerup=box.onpointercancel=()=>last=undefined;
+  function finish(){if(blown)return;blown=true;$("#hint").textContent="Your wish is on its way…";app.querySelectorAll(".go").forEach(b=>b.remove());
+    [...box.children].forEach((c,i)=>setTimeout(()=>c.className="out",i*50));
+    setTimeout(()=>shower("rise",["✦","✨","★"],40),1100);setTimeout(letter,3000)}
+}
+function letter(){
+  screen(`<h2>A letter for you</h2><button class="env" aria-label="Open the letter">✉️</button><p>Tap to open</p>`);
+  app.querySelector(".env").onclick=()=>{
+    screen(`<h1>Happy birthday, Aditi!</h1><p class="letter msg"></p>`);
+    app.querySelector(".letter").textContent=LETTER;
+    button("Walk through again",home);
+    shower("fall",["🌸","🍀","🌿"],45);
+  };
+}
+function shower(cls,icons,n){
+  for(let i=0;i<n;i++){const f=el("div",cls,icons[i%icons.length],document.body);f.style.left=rand(0,95)+"vw";f.style.fontSize=rand(1,2)+"rem";f.style.animationDelay=rand(0,1.5)+"s";setTimeout(()=>f.remove(),6000)}
+}
+home();
+</script>
+</body>
+</html>
